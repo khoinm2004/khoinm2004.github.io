@@ -749,24 +749,25 @@
                 </div>
 
                 <!-- Project 2 -->
-                <div class="col-lg-4 col-md-6 mb-4 d-flex">
+                 <div class="col-lg-4 col-md-6 mb-4 d-flex">
                     <div class="project-card w-100">
                         <div class="project-card-body">
                             <span class="badge badge-success badge-pill-sm mb-3">Cloud Technology</span>
-                            <h5 class="project-title">Virtual Computing Infrastructure Deployment</h5>
-                            <p class="project-meta">Personal Lab · 2025</p>
+                            <h5 class="project-title">Multi-Site Web &amp; Database on AWS</h5>
+                            <p class="project-meta">Cloud Computing Course Project · 2026</p>
                             <div class="project-content" id="content2">
                                 <hr>
                                 <ul>
-                                    <li><strong>Stack:</strong> Simulated enterprise web app lifecycle on VMware virtualization using Apache + Nginx + MySQL full stack.</li>
-                                    <li><strong>Performance:</strong> Reduced page load time by 30% via Gzip compression and HTTP cache optimization, measured via server logs.</li>
-                                    <li><strong>Security:</strong> Hardened Linux server with iptables firewall rules, user access controls, and service-level restrictions.</li>
+                                    <li><strong>Architecture:</strong> Built two sites in AWS Sydney (Default VPC 172.31.0.0/16 + custom VPC 10.1.0.0/16) linked by VPC Peering with two-way routing; each site runs Apache/PHP and a MySQL 8 container (Docker). VPN gateway creation was blocked by the account policy, so Peering was used instead.</li>
+                                    <li><strong>Replication &amp; failover:</strong> Configured bi-directional MySQL replication (GTID) between the sites; verified writes on either DB appear on the other, and that stopping web1/sql1 leaves web2 serving from sql2.</li>
+                                    <li><strong>Scaling:</strong> Put the web tier behind an Application Load Balancer and an Auto Scaling Group (AMI + Launch Template, CPU target 50%, 1&ndash;2 instances due to the 8-vCPU quota); confirmed traffic alternating across instances and scale-out under CPU load.</li>
+                                    <li><strong>Stack:</strong> EC2, VPC, ALB, ASG, Docker, MySQL, Apache, Linux; deployed a React + Node app (SmartAI, Supabase + Gemini API) on top.</li>
                                 </ul>
                             </div>
                         </div>
                         <div class="project-footer">
                             <button class="btn btn-outline-success btn-detail" onclick="toggleContent('content2', this)">Detail</button>
-                            <a href="https://github.com/khoinm2004" target="_blank" rel="noopener noreferrer" class="btn-github"><i class="fab fa-github"></i> GitHub</a>
+                            <a href="https://github.com/khoinm2004/aws-multisite-webdb.git" target="_blank" rel="noopener noreferrer" class="btn-github"><i class="fab fa-github"></i> GitHub</a>
                         </div>
                     </div>
                 </div>
